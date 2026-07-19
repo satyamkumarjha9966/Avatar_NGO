@@ -1,0 +1,77 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: avataar-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: avataar_ngo
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: avataar-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: development
+    container_name: avataar-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - apps/api/.env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/avataar_ngo
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./packages:/app/packages
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: development
+    container_name: avataar-web
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    env_file:
+      - apps/web/.env
+    environment:
+      VITE_API_BASE_URL: http://localhost:5000/api/v1
+      VITE_SOCKET_URL: http://localhost:5000
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./packages:/app/packages
+    depends_on:
+      - api
+
+volumes:
+  mongodb_data:
+  redis_data:

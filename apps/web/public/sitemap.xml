@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:5173/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>http://localhost:5173/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://localhost:5173/our-story</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/mission</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/management-team</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/board-members</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/programs</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://localhost:5173/projects</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/impact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/success-stories</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/events</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/campaigns</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://localhost:5173/donate</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>http://localhost:5173/become-a-member</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://localhost:5173/volunteer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://localhost:5173/partner-with-us</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/annual-reports</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>http://localhost:5173/audit-reports</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>http://localhost:5173/financial-transparency</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/policies</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>http://localhost:5173/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/news</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://localhost:5173/gallery</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/videos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/faqs</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>http://localhost:5173/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>http://localhost:5173/verify</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>http://localhost:5173/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>http://localhost:5173/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>http://localhost:5173/refund-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

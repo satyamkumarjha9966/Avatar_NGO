@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build shared packages
+        run: |
+          npm run build -w @avataar/shared-config
+          npm run build -w @avataar/shared-types
+          npm run build -w @avataar/shared-validation
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Test
+        env:
+          MONGODB_URI: mongodb://localhost:27017/avataar_ngo_test
+          REDIS_URL: redis://localhost:6379
+          JWT_ACCESS_SECRET: ci_access_secret_minimum_32_characters
+          JWT_REFRESH_SECRET: ci_refresh_secret_minimum_32_characters
+          ENCRYPTION_KEY: ci_encryption_key_32_bytes_long!!
+        run: npm run test
+
+      - name: Build
+        run: npm run build

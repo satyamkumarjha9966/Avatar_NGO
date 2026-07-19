@@ -1,0 +1,29 @@
+{
+  "name": "avataar-ngo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avataar NGO Management Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @avataar/api\" \"npm run dev -w @avataar/web\"",
+    "build": "npm run build -w @avataar/shared-config && npm run build -w @avataar/shared-types && npm run build -w @avataar/shared-validation && npm run build -w @avataar/api && npm run build -w @avataar/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @avataar/web",
+    "seed": "npm run seed -w @avataar/api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
